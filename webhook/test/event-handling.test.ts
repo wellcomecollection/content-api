@@ -1,8 +1,9 @@
 import type { EventBridgeClient } from '@aws-sdk/client-eventbridge';
 import { APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
 
+import { createHandler } from '@weco/prismic-webhook/src/handler';
+
 import { mockEvent, MockEventConfig, mockWebhook } from './mock-event';
-import { createHandler } from '../src/handler';
 
 describe('Event handling', () => {
   const testEventBridgeClient = {
