@@ -15,6 +15,4 @@ const config = {
   pipelineDate: environment.PIPELINE_DATE,
 };
 
-export type Config = typeof config;
-
 export const getConfig = () => config;
