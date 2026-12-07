@@ -12,7 +12,7 @@ import type {
   WebcomicsDocument,
 } from './prismicio-types';
 
-export { ContentType, ArticleFormatId } from './formats';
+export { ContentType } from './formats';
 
 /**
  * Replaces the content relationship fields of a generated document with
