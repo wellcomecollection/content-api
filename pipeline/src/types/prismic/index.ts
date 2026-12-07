@@ -1,5 +1,7 @@
 import * as prismic from '@prismicio/client';
 
+import { contentTypes } from '@weco/content-common/data/formats';
+
 import type {
   ArticlesDocument,
   BooksDocument,
@@ -12,7 +14,7 @@ import type {
   WebcomicsDocument,
 } from './prismicio-types';
 
-export { ContentType } from './formats';
+export type ContentType = (typeof contentTypes)[number];
 
 /**
  * Replaces the content relationship fields of a generated document with
