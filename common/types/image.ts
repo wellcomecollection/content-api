@@ -23,5 +23,3 @@ export const ImageSchema = z.object({
   '16:9': ThumbnailSchema.optional(),
   square: ThumbnailSchema.optional(),
 });
-
-export type Image = z.infer<typeof ImageSchema>;

@@ -20,11 +20,3 @@ export const defaultEventExhibitionFormat = {
   id: EVENT_EXHIBITION_FORMAT_ID,
   label: 'Exhibition',
 };
-
-// using a uuid instead of Prismic ID as
-// onlineLocation in Prismic is a boolean, and does not have an ID
-export const onlineLocation = {
-  type: 'EventLocation',
-  id: 'ef04c8e3-26be-4fbc-9bef-f52589ebc56c',
-  label: 'Online',
-};

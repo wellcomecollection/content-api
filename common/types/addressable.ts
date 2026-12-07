@@ -81,7 +81,6 @@ export const AddressableVisualStoryDisplaySchema = z.object({
   ...addressableBase,
 });
 
-export type LinkedWork = z.infer<typeof LinkedWorkSchema>;
 export type AddressableArticleDisplay = z.infer<
   typeof AddressableArticleDisplaySchema
 >;
