@@ -126,7 +126,7 @@ export type WithEventFormat = { format: FetchedLink<'event-formats'> };
 export type WithExhibitionFormat = {
   format: FetchedLink<'exhibition-formats'>;
 };
-export type WithProjectFormat = { format: FetchedLink<'project-formats'> };
+type WithProjectFormat = { format: FetchedLink<'project-formats'> };
 
 type PromoOnly = FetchedLink<'exhibitions'>;
 
