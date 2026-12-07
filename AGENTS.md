@@ -6,6 +6,8 @@ Guidelines for AI assistants working on this codebase. Read this before implemen
 
 **Ask before assuming.** If requirements are unclear, the approach is ambiguous, or there are multiple reasonable solutions, ask rather than guessing.
 
+Check `.nvmrc` for the Node version we use.
+
 **Complete work properly.** Before considering a task done:
 
 - Fix all linting errors (`yarn lint` from the root)
@@ -50,6 +52,8 @@ To update Jest snapshots:
 ```bash
 cd api && yarn jest --updateSnapshot
 ```
+
+For production issues (failed pipeline runs, unpublished content still showing, API errors, rolling back), see [docs/runbook.md](docs/runbook.md).
 
 ## Import Rules
 
@@ -109,7 +113,24 @@ throw new HttpError({ status: 400, label: 'Bad Request', description: '...' });
 
 5xx errors are logged and captured in APM automatically via the else branch of `errorHandler`.
 
+## Commits
+
+Keep commits small and focused on one change, so `git blame` on any line points at a commit whose message explains why that line changed:
+
+- One logical change per commit. If a message needs "and" to describe two unrelated things, split it into two commits
+- Keep refactors, renames, moves and formatting in their own commits, separate from behaviour changes, so a line that only moved doesn't blame back to an unrelated feature
+- Don't sweep in incidental tidy-ups (lint fixes, reworded comments, reordered imports) on lines the change doesn't otherwise touch. Leave them, or put them in a separate commit
+- When a task covers several changes, split them into separate commits rather than one batch at the end, staging file by file (or hunk by hunk) where needed
+- The message says why the change was made, not just what the diff shows
+
 ## Pull Requests
+
+Keep PRs small and write them for the reviewer, so each one is quick to read and easy to reason about. This is guidance, not a rule: every extra PR is more notifications and overhead for the team, so don't split for the sake of it. When a split looks worthwhile, suggest it and let the human decide, rather than splitting on your own:
+
+- Aim for one purpose per PR. A small related fix can ride along, but unrelated changes are usually better as their own PR
+- When the work grows past what someone can review in one sitting, stop and propose how to split it (e.g. refactor first, then the behaviour change) rather than carrying on
+- If prep work (renames, moves, extracting a shared helper) would bury the main change, consider putting it in its own PR first
+- Tidy-ups that would distract from the main change are better raised as follow-ups
 
 Our PR template ([.github/pull_request_template.md](.github/pull_request_template.md)) asks for:
 

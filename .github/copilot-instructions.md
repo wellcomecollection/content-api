@@ -13,6 +13,26 @@ Before creating new utilities, helpers, or services:
 3. If you find duplication, refactor to use the shared implementation instead of creating a new one
 4. When removing dependencies, clean up unused imports and delete obsolete files
 
+## Comments
+
+Comment only what the code can't say for itself. If a reader would get the same thing from the line below, the comment is noise - it's one more thing to keep true, and it goes stale quietly.
+
+Worth writing down:
+
+- A constraint the code can't show: an ordering that matters, a value that has to match something elsewhere (e.g. an index mapping or a Prismic field ID)
+- A domain fact recorded nowhere else, e.g. why Prismic gives us a field in a particular shape
+- What something is for, where that isn't clear from its name. A link to the PR or issue beats retelling the whole story
+
+Not worth writing down:
+
+- Names. Params, constants and functions whose names already say what they are don't need a line restating it. Save the comment for the part that would surprise someone
+- Test steps. A comment narrating the next line says less than the line does, and the test name is usually the better place for it. Do comment what the code can't show: what a test is working around, why an assertion is written the odd way
+- Function openers. A JSDoc block that restates the signature adds nothing. Write one where there's a contract worth stating - what it assumes, what it returns in the awkward cases, what it touches besides its return value
+
+Inside a type literal, a comment that does earn its place sits directly above its field, with no blank line separating them.
+
+When tidying comments, keep anything recording something the code doesn't, and don't harden a hedge into a fact - if the original said a thing "seems to" happen, leave it saying that.
+
 ## Prismic Conventions
 
 <!-- https://app.gitbook.com/o/-LumfFcEMKx4gYXKAZTQ/s/451yLOIRTl5YiAJ88yIL/api-id-name-casing#future-api-id-naming -->
@@ -27,7 +47,7 @@ As the Prismic repository has evolved, custom types, slices, and their fields ha
 
 ## PR Review Guidelines
 
-When reviewing, check changes against the coding standards above (duplication, Prismic conventions).
+When reviewing, check changes against the coding standards above (duplication, comments, Prismic conventions).
 
 ### TODOs and Technical Debt
 
