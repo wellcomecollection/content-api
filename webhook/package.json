@@ -13,7 +13,6 @@
     "@weco/content-common": "*"
   },
   "devDependencies": {
-    "@tsconfig/node24": "24.0.6",
     "@types/aws-lambda": "^8.10.164",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.13.2",
