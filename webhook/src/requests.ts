@@ -3,7 +3,7 @@ import {
   WebhookBodyAPIUpdate,
   WebhookType,
 } from '@prismicio/types';
-import { APIGatewayProxyEventV2 } from 'aws-lambda/trigger/api-gateway-proxy';
+import type { APIGatewayProxyEventV2 } from 'aws-lambda/trigger/api-gateway-proxy';
 export const isPrismicWebhookPayload = (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   requestBody: any
