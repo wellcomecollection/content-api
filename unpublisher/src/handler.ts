@@ -1,6 +1,6 @@
 import { Client as ElasticClient } from '@elastic/elasticsearch';
 import { WebhookBodyAPIUpdate } from '@prismicio/types';
-import { EventBridgeEvent } from 'aws-lambda';
+import type { EventBridgeEvent } from 'aws-lambda';
 
 import { getConfig } from './config';
 import {
