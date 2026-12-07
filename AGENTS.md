@@ -111,11 +111,13 @@ throw new HttpError({ status: 400, label: 'Bad Request', description: '...' });
 
 ## Pull Requests
 
-A good PR description covers:
+Our PR template ([.github/pull_request_template.md](.github/pull_request_template.md)) asks for:
 
-- **What does this change?** — the problem and how it's solved
-- **How to test** — concrete steps (e.g. "hit `/articles?sort=foo` and expect a 400")
-- **Have we considered potential risks?** — anything that could affect the pipeline, Elasticsearch index, or downstream consumers
+- **What does this change?** — the problem, why the change is needed, and how it solves it
+- **How was this tested?** — what you ran and where, what you saw, and links, so a reviewer can repeat it (e.g. "hit `/articles?sort=foo` and expect a 400"). For a routine change, passing CI and a sentence on what you checked locally or in stage is enough
+- **Have we considered potential risks?** — anything that could affect the pipeline, Elasticsearch index, or downstream consumers, and how to mitigate it
+- **How will we check it after deploy?** — what to look at once it reaches production. For a routine change, a green deploy pipeline and no new alarms is enough
+- **How do we roll it back?** — for a routine change, "revert this PR" is enough. Say more when a revert won't undo it, such as a Terraform apply or an Elasticsearch index or mapping change
 
 Keep the template's own headings verbatim.
 
@@ -131,7 +133,7 @@ PR descriptions are for humans first — write them the way you'd explain the ch
 - Terse: cut padding, hedging, and anything already obvious from the diff. Don't restate context.
 - Plain words over jargon or vivid-metaphor shorthand ("soak", "load-bearing", etc.) — if a normal phrase says it, use that.
 - One line per paragraph or bullet — don't hard-wrap markdown at a column width.
-- In "How to test", keep specific example query strings rather than generic placeholders, and link them inline on the descriptive phrase where there's a URL to hit, e.g. `[Articles sorted by relevance](http://localhost:3002/articles?sort=relevance)` (`yarn dev` runs the API on port 3002).
+- In "How was this tested?", keep specific example query strings rather than generic placeholders, and link them inline on the descriptive phrase where there's a URL to hit, e.g. `[Articles sorted by relevance](http://localhost:3002/articles?sort=relevance)` (`yarn dev` runs the API on port 3002).
 - In "Have we considered potential risks?", cover the risk and any mitigation as the template asks — but don't tack on a boilerplate conclusion like "no alarms needed". Whether alarms/monitoring are actually needed is a call for the human reviewer, not something to assert.
 - A `> [!NOTE]` callout is a good place for a genuine open caveat you want a reviewer to weigh in on (e.g. "response shape isn't final, pending sign-off from digital-experience") — skip it if there isn't one.
 
