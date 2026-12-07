@@ -1,5 +1,5 @@
 export type Aggregations = Record<string, Aggregation>;
-export type Aggregation = {
+type Aggregation = {
   buckets: AggregationBucket[];
   type: 'Aggregation';
 };
