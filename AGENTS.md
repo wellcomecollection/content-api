@@ -12,6 +12,7 @@ Check `.nvmrc` for the Node version we use.
 
 - Fix all linting errors (`yarn lint` from the root)
 - Run `yarn tsc` from the root to check TypeScript across all packages
+- Run `yarn knip` from the root to catch unused files, exports and dependencies, and imported packages that aren't listed (CI enforces it)
 - Run `yarn test` inside the relevant service directory (e.g. `cd api && yarn test`)
 - Check that new imports follow the import rules (see below)
 
@@ -36,6 +37,7 @@ This is a Yarn workspaces monorepo. The main packages are:
 # From the root
 yarn install
 yarn tsc          # TypeScript check across all packages
+yarn knip         # Unused files, exports and dependencies
 
 # Per service
 cd api && yarn test
