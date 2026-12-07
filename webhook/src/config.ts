@@ -13,6 +13,4 @@ const config = {
   trigger: environment.EVENT_TRIGGER,
 };
 
-export type Config = typeof config;
-
 export const getConfig = () => config;
