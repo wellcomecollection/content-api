@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { ImageSchema } from './image';
 
-export const EventDocumentTimeSchema = z.object({
+const EventDocumentTimeSchema = z.object({
   startDateTime: z.date().optional(),
   endDateTime: z.date().optional(),
   isFullyBooked: z.object({
@@ -11,13 +11,13 @@ export const EventDocumentTimeSchema = z.object({
   }),
 });
 
-export const EventDocumentFormatSchema = z.object({
+const EventDocumentFormatSchema = z.object({
   type: z.enum(['EventFormat', 'ExhibitionFormat']),
   id: z.string(),
   label: z.string().optional(),
 });
 
-export const EventDocumentPlaceSchema = z.object({
+const EventDocumentPlaceSchema = z.object({
   type: z.literal('EventPlace'),
   id: z.string(),
   label: z.string().optional(),
@@ -43,19 +43,19 @@ export const EventDocumentLocationsSchema = z.object({
   type: z.literal('EventLocations'),
 });
 
-export const EventDocumentInterpretationSchema = z.object({
+const EventDocumentInterpretationSchema = z.object({
   type: z.literal('EventInterpretation'),
   id: z.string(),
   label: z.string().optional(),
 });
 
-export const EventDocumentAudienceSchema = z.object({
+const EventDocumentAudienceSchema = z.object({
   type: z.literal('EventAudience'),
   id: z.string(),
   label: z.string().optional(),
 });
 
-export const SeriesSchema = z.array(
+const SeriesSchema = z.array(
   z.object({
     id: z.string(),
     title: z.string().optional(),
