@@ -3,6 +3,10 @@
   // Separate project with its own package.json and yarn.lock, not a workspace
   "ignore": ["infrastructure/prismic-snapshots/**"],
   "workspaces": {
+    ".": {
+      // Loaded by eslint-plugin-local-rules by its folder name, not imported
+      "entry": ["eslint-local-rules/index.js"],
+    },
     "pipeline": {
       "entry": [
         // Lambda entry point, bundled by esbuild in package.sh
