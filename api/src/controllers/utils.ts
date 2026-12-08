@@ -94,6 +94,7 @@ function setHourAndMinute(date: Date, time: string): string | undefined {
     second: 0,
     millisecond: 0,
   });
+
   // time is set in London, we can now convert back to UTC ISO string
   return withHourAndMinute.toUTC().toISO() || undefined;
 }

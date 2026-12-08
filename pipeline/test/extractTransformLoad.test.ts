@@ -69,6 +69,7 @@ describe('Extract, transform and load eventDocuments', () => {
 
   it('finds parent documents of updated children and re-fetches and indexes them', async () => {
     const eventFormats = getSnapshots(['event-formats']);
+
     // Any event which contains any of the `event-formats`
     const parentArticles = getSnapshots(['events']).filter(event =>
       eventFormats.some(
@@ -163,6 +164,7 @@ describe('Extract, transform and load articles', () => {
 
   it('finds parent documents of updated children and re-fetches and indexes them', async () => {
     const contributors = getSnapshots(['people']);
+
     // Any articles/webcomics which contain any of the `contributors`
     const parentArticles = getSnapshots<ArticlesOrWebcomicsDocumentWithLinks>([
       'articles',

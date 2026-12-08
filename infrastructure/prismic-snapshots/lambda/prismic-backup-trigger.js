@@ -92,6 +92,7 @@ async function fetchAllPrismicAssets() {
     }
 
     const json = await res.json();
+
     // The Asset API returns { total, items, cursor }
     const items = Array.isArray(json.items) ? json.items : [];
     if (items.length > 0) {
