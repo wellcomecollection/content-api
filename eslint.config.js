@@ -2,6 +2,7 @@ const eslint = require('@eslint/js');
 const eslintConfigPrettier = require('eslint-config-prettier');
 const importXPlugin = require('eslint-plugin-import-x');
 const eslintPluginJest = require('eslint-plugin-jest');
+const localRulesPlugin = require('eslint-plugin-local-rules');
 const eslintPluginPrettier = require('eslint-plugin-prettier');
 const globals = require('globals');
 const tseslint = require('typescript-eslint');
@@ -30,6 +31,7 @@ const sharedRules = {
       'newlines-between': 'always',
     },
   ],
+  'local-rules/blank-line-before-comment': 'warn',
   'no-mixed-operators': 'warn',
   'no-multi-spaces': 'warn',
   'no-multi-str': 'off',
@@ -87,6 +89,7 @@ module.exports = [
     plugins: {
       'import-x': importXPlugin,
       jest: eslintPluginJest,
+      'local-rules': localRulesPlugin,
       prettier: eslintPluginPrettier,
     },
     rules: {
@@ -112,6 +115,7 @@ module.exports = [
       '@typescript-eslint': tseslint.plugin,
       'import-x': importXPlugin,
       jest: eslintPluginJest,
+      'local-rules': localRulesPlugin,
       prettier: eslintPluginPrettier,
     },
     rules: {
