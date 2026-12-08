@@ -98,7 +98,7 @@ function setHourAndMinute(date: Date, time: string): string | undefined {
   return withHourAndMinute.toUTC().toISO() || undefined;
 }
 
-export const MONTHS = [
+const MONTHS = [
   'january',
   'february',
   'march',

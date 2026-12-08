@@ -15,7 +15,7 @@ export type MockEvent = {
   }[];
 };
 
-export const mockEvents: Record<string, MockEvent> = {
+const mockEvents: Record<string, MockEvent> = {
   // If no end time is given, our transformer creates a fake one in 2100.
   'Permanent exhibition from May 2022 with mock end time': {
     title: 'Permanent exhibition from May 2022 with mock end time',

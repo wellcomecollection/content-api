@@ -46,7 +46,7 @@ type CatalogueWork = {
   };
 };
 
-export const transformWork = (work: CatalogueWork): TransformedWork => {
+const transformWork = (work: CatalogueWork): TransformedWork => {
   const date = work.production?.flatMap(productionEvent =>
     productionEvent.dates.map(date => date.label)
   )[0];
@@ -65,9 +65,7 @@ export const transformWork = (work: CatalogueWork): TransformedWork => {
     mainContributor,
   };
 };
-export const fetchAllWorks = async (
-  workIds: string[]
-): Promise<WorkFetchResult[]> => {
+const fetchAllWorks = async (workIds: string[]): Promise<WorkFetchResult[]> => {
   const fetchPromises = workIds.map(
     async (workId): Promise<WorkFetchResult> => {
       const url = getCatalogueAPIUrl(workId);

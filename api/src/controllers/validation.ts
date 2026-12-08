@@ -40,9 +40,8 @@ export const looksLikePrismicId = (
   id: string | string[] | undefined
 ): id is string => (typeof id === 'string' ? /^[\w-]+$/.test(id) : false);
 
-export const looksLikeWorkId = (
-  id: string | string[] | undefined
-): id is string => (typeof id === 'string' ? /^[a-zA-Z0-9]+$/.test(id) : false);
+const looksLikeWorkId = (id: string | string[] | undefined): id is string =>
+  typeof id === 'string' ? /^[a-zA-Z0-9]+$/.test(id) : false;
 
 // ---- Zod-based helpers ----
 

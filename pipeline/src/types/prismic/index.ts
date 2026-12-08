@@ -1,5 +1,7 @@
 import * as prismic from '@prismicio/client';
 
+import { contentTypes } from '@weco/content-common/data/formats';
+
 import type {
   ArticlesDocument,
   BooksDocument,
@@ -12,7 +14,7 @@ import type {
   WebcomicsDocument,
 } from './prismicio-types';
 
-export { ContentType, ArticleFormatId } from './formats';
+export type ContentType = (typeof contentTypes)[number];
 
 /**
  * Replaces the content relationship fields of a generated document with
@@ -126,7 +128,7 @@ export type WithEventFormat = { format: FetchedLink<'event-formats'> };
 export type WithExhibitionFormat = {
   format: FetchedLink<'exhibition-formats'>;
 };
-export type WithProjectFormat = { format: FetchedLink<'project-formats'> };
+type WithProjectFormat = { format: FetchedLink<'project-formats'> };
 
 type PromoOnly = FetchedLink<'exhibitions'>;
 
