@@ -252,6 +252,7 @@ describe('mapAggregations', () => {
     for (let i = 0; i < buckets.length - 1; i++) {
       expect(buckets[i].count).toBeGreaterThanOrEqual(buckets[i + 1].count);
     }
+
     // 1st and 2nd buckets have same count, testing that they're correctly sorted based on their id
     expect(
       buckets[0].data.id.localeCompare(buckets[1].data.id)
