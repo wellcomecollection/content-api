@@ -37,10 +37,6 @@ const sharedRules = {
     'error',
     { patterns: ['../*'] }, // Should only import relatively from same directory
   ],
-  'no-restricted-syntax': [
-    'error',
-    "JSXElement.children > [expression.callee.property.name='stringify']",
-  ],
   'no-return-assign': 'off',
   'object-shorthand': ['warn', 'always'],
   'prefer-arrow-callback': 'warn',
@@ -81,9 +77,6 @@ module.exports = [
       sourceType: 'module',
       parser: require('@babel/eslint-parser'),
       parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
         requireConfigFile: false,
       },
       globals: {
@@ -110,11 +103,6 @@ module.exports = [
     files: ['**/*.ts'],
     languageOptions: {
       parser: tseslint.parser,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
       globals: {
         ...globals.node,
         ...globals.jest,
@@ -156,13 +144,6 @@ module.exports = [
     },
     rules: {
       ...eslintPluginJest.configs.recommended.rules,
-    },
-  },
-  // Webhook directory - disable restricted imports
-  {
-    files: ['webhook/**'],
-    rules: {
-      'no-restricted-imports': 'off',
     },
   },
   // Prettier config (should be last)
