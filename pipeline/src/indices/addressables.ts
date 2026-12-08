@@ -1,7 +1,9 @@
 import { IndicesIndexSettings } from '@elastic/elasticsearch/lib/api/types';
 
+/** @public */
 export const index = 'addressables';
 
+/** @public */
 export const mappings = {
   dynamic: 'strict',
   properties: {
@@ -104,6 +106,7 @@ export const mappings = {
   },
 } as const;
 
+/** @public */
 export const settings = {
   analysis: {
     normalizer: {

@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Separate project with its own package.json and yarn.lock, not a workspace
+  "ignore": ["infrastructure/prismic-snapshots/**"],
+  "workspaces": {
+    "pipeline": {
+      "entry": [
+        // Lambda entry point, bundled by esbuild in package.sh
+        "src/lambda.ts",
+        // Generated, imported by nothing: it exists so tsc checks the Prismic snapshots against our types
+        "test/fixtures/prismic-snapshot-types.ts",
+      ],
+      // Only run from package.sh, which knip doesn't read
+      "ignoreDependencies": ["esbuild"],
+    },
+    "unpublisher": {
+      // Lambda entry point, bundled by esbuild in package.sh
+      "entry": ["src/lambda.ts"],
+      // Only run from package.sh, which knip doesn't read
+      "ignoreDependencies": ["esbuild"],
+    },
+    "webhook": {
+      // Lambda entry point, bundled by esbuild in package.sh
+      "entry": ["src/lambda.ts"],
+      // Only run from package.sh, which knip doesn't read
+      "ignoreDependencies": ["esbuild"],
+    },
+  },
+}

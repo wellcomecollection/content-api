@@ -17,14 +17,16 @@
     "test": "jest"
   },
   "dependencies": {
+    "@elastic/elasticsearch": "~9.5.0",
     "@prismicio/client": "^7.23.1",
     "@weco/content-common": "*",
     "parse-duration": "^2.1.11",
-    "rxjs": "^7.8.0"
+    "rxjs": "^7.8.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tsconfig/node24": "24.0.6",
-    "@types/aws-lambda": "^8.10.164",
+    "@jest/globals": "^30.5.2",
+    "@jest/types": "^30.5.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.13.2",
     "esbuild": "^0.28.2",

@@ -57,7 +57,7 @@ For existing TODOs in the code being changed, check whether they are still relev
 
 ### Dead Code
 
-When a PR replaces or removes a feature, check that the old implementation actually goes with it — unused exports, functions, files, config, or feature flags left behind after a change. Flag anything that's no longer referenced anywhere instead of leaving it to rot.
+When a PR replaces or removes a feature, check that the old implementation actually goes with it — unused exports, functions, files, config, or feature flags left behind after a change. Flag anything that's no longer referenced anywhere instead of leaving it to rot. knip runs in CI and already catches unused files, exports and dependencies, so focus on what it can't see, such as config or feature flags.
 
 ### Documentation
 
