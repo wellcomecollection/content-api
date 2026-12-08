@@ -1,5 +1,7 @@
+/** @public */
 export const index = 'venues';
 
+/** @public */
 export const mappings = {
   dynamic: 'strict',
   properties: {
