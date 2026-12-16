@@ -47,6 +47,7 @@ export const ensureIndexExists = async (
       e.message.includes('resource_already_exists_exception')
     ) {
       log.info(`Index '${indexConfig.index}' already exists`);
+
       // make sure the index mapping is up-to-date
       await elasticClient.indices.putMapping({
         index: indexConfig.index,

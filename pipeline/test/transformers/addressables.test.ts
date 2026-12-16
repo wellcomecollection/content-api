@@ -62,6 +62,7 @@ describe('addressables transformer', () => {
     'transforms articles from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -73,6 +74,7 @@ describe('addressables transformer', () => {
     isAddressable
   )('lists linkedWorks from various slices', async prismicDocument => {
     const transformed = await transformAddressable(prismicDocument);
+
     // Unsure why we have to add eslint-disables,
     // it _is_ in a test() function, see `forEachPrismicSnapshot`
 
@@ -91,6 +93,7 @@ describe('addressables transformer', () => {
     'transforms books from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -101,6 +104,7 @@ describe('addressables transformer', () => {
     'transforms events from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -114,6 +118,7 @@ describe('addressables transformer', () => {
     'transforms exhibitions from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -127,6 +132,7 @@ describe('addressables transformer', () => {
     'transforms exhibition texts from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -140,6 +146,7 @@ describe('addressables transformer', () => {
     'transforms exhibition highlight tours from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -150,6 +157,7 @@ describe('addressables transformer', () => {
     'transforms pages from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -163,6 +171,7 @@ describe('addressables transformer', () => {
     'transforms visual stories from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -176,6 +185,7 @@ describe('addressables transformer', () => {
     'transforms projects from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
@@ -186,6 +196,7 @@ describe('addressables transformer', () => {
     'transforms seasons from Prismic to the expected format',
     async prismicDocument => {
       const transformed = await transformAddressable(prismicDocument);
+
       // Unsure why it errors, it _is_ in a test() function, see `forEachPrismicSnapshot`
       // eslint-disable-next-line jest/no-standalone-expect
       expect(transformed).toMatchSnapshot();
