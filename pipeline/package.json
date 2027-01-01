@@ -18,9 +18,9 @@
   },
   "dependencies": {
     "@elastic/elasticsearch": "~9.5.0",
-    "@prismicio/client": "^7.23.1",
+    "@prismicio/client": "^7.24.0",
     "@weco/content-common": "*",
-    "parse-duration": "^2.1.11",
+    "parse-duration": "^2.3.1",
     "rxjs": "^7.8.0",
     "zod": "^4.6.7"
   },
@@ -32,9 +32,9 @@
     "esbuild": "^0.28.2",
     "jest": "^30.5.2",
     "jest-extended": "^7.0.0",
-    "ts-jest": "^29.4.15",
-    "typescript": "^5.9.3",
-    "tsx": "^4.23.15",
-    "yargs": "^18.2.0"
+    "ts-jest": "^29.4.16",
+    "typescript": "^7.1.2",
+    "tsx": "^4.23.18",
+    "yargs": "^18.2.1"
   }
 }
